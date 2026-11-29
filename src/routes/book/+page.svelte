@@ -47,6 +47,7 @@
     let maxWidth: number = 296;
 
     let versionPopup: boolean = $state(false);
+    let sidebarVisible: boolean = $state(true);
 
     let shouldOptimise = $state(true);
     let recentlyCopied = $state(false);
@@ -333,18 +334,15 @@
 
     <!-- input box(es) -->
     <div class="flex h-0 w-full grow">
+                {#if !sidebarVisible}
                 <button
                     {@attach tooltip}
                     aria-label="Show Sidebar"
-                    hidden
-                    id="show-hidebar"
-                    onclick={() => {
-                            document.querySelector("#page-box").hidden = false;
-                            document.querySelector("#show-hidebar").hidden = true
-                        }}
+                    onclick={() => {sidebarVisible = true;}}
                     class="btn">⟩</button>
+                    {/if}
+        {#if sidebarVisible}
         <div
-            id="page-box"
             class="flex h-[calc(100vh-11rem)] w-80 flex-col items-center overflow-y-scroll p-2">
             <div class="flex w-full items-center space-x-2 pl-2">
                 <span class="grow font-bold">Pages</span>
@@ -356,10 +354,7 @@
                 <button
                     {@attach tooltip}
                     aria-label="Hide Sidebar"
-                    onclick={() => {
-                            document.querySelector("#page-box").hidden = true;
-                            document.querySelector("#show-hidebar").hidden = false
-                        }}
+                    onclick={() => {sidebarVisible = false;}}
                     class="btn">⟨</button>
             </div>
             {#key pageJSONs}
@@ -437,6 +432,7 @@
             {/key}
             <div class="py-48"></div>
         </div>
+        {/if}
         <div class="h-full w-full grow overflow-auto border-l border-zinc-700 bg-zinc-800">
             <div class="book-img m-3">
                 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->

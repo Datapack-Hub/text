@@ -55,6 +55,7 @@
         }
 
         if (event.shiftKey && modifierPressed(event) && event.key === key) {
+            document.querySelectorAll('[aria-label="close"]').forEach(el => el.click());
             event.preventDefault();
             open();
         }

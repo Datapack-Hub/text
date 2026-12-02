@@ -275,7 +275,8 @@
         <ToolbarButton
             onClick={keybindDialog?.open}
             ariaLabel="Keybinds"
-            Icon={IconKeybinds} />
+            Icon={IconKeybinds}
+            desktopOnly />
     {/if}
 </div>
 

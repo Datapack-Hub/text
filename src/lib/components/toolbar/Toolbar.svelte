@@ -271,13 +271,11 @@
         <ToolbarButton
             onClick={insertImageDialog?.open}
             ariaLabel="Insert Image"
-            Icon={IconUploadImage}
-            desktopOnly />
+            Icon={IconUploadImage} />
         <ToolbarButton
             onClick={keybindDialog?.open}
             ariaLabel="Keybinds"
-            Icon={IconKeybinds}
-            desktopOnly />
+            Icon={IconKeybinds} />
     {/if}
 </div>
 

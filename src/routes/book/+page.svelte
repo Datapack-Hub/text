@@ -47,6 +47,7 @@
     let maxWidth: number = 296;
 
     let versionPopup: boolean = $state(false);
+    let sidebarVisible: boolean = $state(true);
 
     let shouldOptimise = $state(true);
     let recentlyCopied = $state(false);
@@ -333,8 +334,15 @@
 
     <!-- input box(es) -->
     <div class="flex h-0 w-full grow">
+                {#if !sidebarVisible}
+                <button
+                    {@attach tooltip}
+                    aria-label="Show Sidebar"
+                    onclick={() => {sidebarVisible = true;}}
+                    class="btn">⟩</button>
+                    {/if}
+        {#if sidebarVisible}
         <div
-            id="page-box"
             class="flex h-[calc(100vh-11rem)] w-80 flex-col items-center overflow-y-scroll p-2">
             <div class="flex w-full items-center space-x-2 pl-2">
                 <span class="grow font-bold">Pages</span>
@@ -343,6 +351,11 @@
                     aria-label="Book Details"
                     onclick={() => bookDetailsDialog?.open()}
                     class="btn"><IconSettings /></button>
+                <button
+                    {@attach tooltip}
+                    aria-label="Hide Sidebar"
+                    onclick={() => {sidebarVisible = false;}}
+                    class="btn">⟨</button>
             </div>
             {#key pageJSONs}
                 {#each pageJSONs as page, index}
@@ -419,6 +432,7 @@
             {/key}
             <div class="py-48"></div>
         </div>
+        {/if}
         <div class="h-full w-full grow overflow-auto border-l border-zinc-700 bg-zinc-800">
             <div class="book-img m-3">
                 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -447,7 +461,7 @@
                 class="rounded-md p-1 text-lg font-medium hover:bg-zinc-900 active:bg-white/10"
                 onclick={() => {
                     navigator.clipboard.writeText(
-                        `[written_book_content={pages:[${pageJSONs.map((j) => [convert(j, shouldOptimise)])}],title:"${title}",author:"${author}",generation:${generation}}]`,
+                        `[written_book_content={pages:[${pageJSONs.map((j) => [convert(j, shouldOptimise)])}],title:"${title}",author:"${author}"${shouldOptimise && generation === 0 ? "" : `,generation:${generation}`}}]`,
                     );
                     recentlyCopied = true;
                     setTimeout(() => (recentlyCopied = false), 2000);
@@ -463,10 +477,10 @@
                 {#if $appSettings.syntaxHighlight}
                     <Highlight
                         language={typescript}
-                        code={`[written_book_content={pages:[${pageJSONs.map((j) => [convert(j, shouldOptimise)])}],title:"${title}",author:"${author}",generation:${generation}}${hideDetails ? ',tooltip_display={hidden_components:["written_book_content"]}' : ""}]`} />
+                        code={`[written_book_content={pages:[${pageJSONs.map((j) => [convert(j, shouldOptimise)])}],title:"${title}",author:"${author}"${shouldOptimise && generation === 0 ? "" : `,generation:${generation}`}}${hideDetails ? ',tooltip_display={hidden_components:["written_book_content"]}' : ""}]`} />
                 {:else}
                     <pre class="inline break-all whitespace-pre-wrap">{editor
-                            ? `[written_book_content={pages:[${pageJSONs.map((j) => [convert(j, shouldOptimise)])}],title:"${title}",author:"${author}",generation:${generation}}${hideDetails ? ',tooltip_display={hidden_components:["written_book_content"]}' : ""}]`
+                            ? `[written_book_content={pages:[${pageJSONs.map((j) => [convert(j, shouldOptimise)])}],title:"${title}",author:"${author}"${shouldOptimise && generation === 0 ? "" : `,generation:${generation}`}}${hideDetails ? ',tooltip_display={hidden_components:["written_book_content"]}' : ""}]`
                             : "Loading..."}</pre>
                 {/if}
             </code>

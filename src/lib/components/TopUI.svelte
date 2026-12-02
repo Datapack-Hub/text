@@ -8,6 +8,8 @@
     import IconSettings from "~icons/tabler/settings";
     import IconNormalMode from "~icons/tabler/text-recognition";
     import IconBookMode from "~icons/tabler/book";
+    import IconDiscord from "~icons/tabler/brand-discord";
+    import IconGuide from "~icons/tabler/book-2";
     import { page } from "$app/state";
 
     interface Props {
@@ -51,44 +53,46 @@
         class="flex items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/5"
         onclick={importDialog?.open}>
         <IconUpload class="text-xs" />
-        <span>Import</span>
+        <span class="nomob">Import</span>
     </button>
     <button
         class="flex items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/5"
         onclick={loadDialog?.open}>
         <IconSaved class="text-xs" />
-        <span>Saved</span>
+        <span class="nomob">Saved</span>
     </button>
     <button
         class="flex items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/5"
         onclick={settingsDialog?.open}>
         <IconSettings class="text-xs" />
-        <span>Settings</span>
+        <span class="nomob">Settings</span>
     </button>
     {#if page.url.pathname == "/book"}
         <a
-            class="hidden items-center space-x-[0.45rem] px-[0.6rem] py-2 text-orange-300 hover:bg-white/5 md:flex"
+            class="items-center space-x-[0.45rem] px-[0.6rem] py-2 text-orange-300 hover:bg-white/5 md:flex"
             href="/">
             <IconBookMode class="text-xs" />
-            <span>Book Mode</span>
+            <span class="nomob">Book Mode</span>
         </a>
     {:else}
         <a
-            class="hidden items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/5 md:flex"
+            class="items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/5 md:flex"
             href="/book">
             <IconNormalMode class="text-xs" />
-            <span>Normal Mode</span>
+            <span class="nomob">Normal Mode</span>
         </a>
     {/if}
     <div class="grow"></div>
     <a
         href="https://discord.datapackhub.net/"
-        class="nomob flex items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/3"
-        >Discord</a>
+        class="flex items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/3"
+        ><IconDiscord class="text-xs" />
+        <span class="nomob">Discord</span></a>
     <a
         href="https://datapack.wiki/"
-        class="nomob flex items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/3"
-        >Datapack Wiki</a>
+        class="flex items-center space-x-[0.45rem] px-[0.6rem] py-2 hover:bg-white/3"
+        ><IconGuide class="text-xs" />
+        <span class="nomob">Datapack Wiki</span></a>
 </div>
 
 {#await import("#lib/components/modals/topbar/SavedTextsModal.svelte") then modal}
